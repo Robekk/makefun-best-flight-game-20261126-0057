@@ -58,6 +58,21 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1b24;
 #hint { position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
   font-size: 12px; opacity: .75; background: rgba(13, 27, 36, .55); padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
 
+/* ——— Touch controls (phones/tablets only) ——— */
+#touch-ui { display: none; }
+@media (pointer: coarse) {
+  #touch-ui { display: block; }
+  #hint { display: none; }
+}
+.touch-cluster { position: fixed; bottom: 118px; display: flex; flex-direction: column; gap: 10px; z-index: 6; }
+.touch-cluster.left { left: 12px; }
+.touch-cluster.right { right: 12px; }
+.touch-btn { pointer-events: auto; min-width: 76px; padding: 14px 10px; border-radius: 12px;
+  border: 2px solid rgba(247,241,222,.55); background: rgba(16,42,70,.55); color: #f7f1de;
+  font: 700 14px/1 sans-serif; letter-spacing: .06em; touch-action: none; }
+.touch-btn:active { background: rgba(199,47,43,.65); }
+html, body { touch-action: none; overscroll-behavior: none; }
+
 /* ——— Cockpit overlay ——— */
 #cockpit { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
 #cockpit-panel { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);

@@ -4,8 +4,16 @@
 
 const keys = new Set();
 const mouse = { active: false, x: 0, y: 0 };
+const touch = { thr: 0, brake: false };
 let cameraToggle = false;
 let anyKey = false;
+
+function holdButton(id, on, off) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); on(); });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.addEventListener(ev, off);
+}
 
 export function initInput(canvas) {
   addEventListener('keydown', (e) => {
@@ -21,6 +29,13 @@ export function initInput(canvas) {
     if (!mouse.active) return;
     mouse.x = e.clientX; mouse.y = e.clientY;
   });
+  // Touch buttons: throttle is a hold, the brake is a hold, the
+  // camera is a tap. The stick itself is the steering finger.
+  holdButton('t-thr-up', () => { touch.thr = 1; }, () => { if (touch.thr > 0) touch.thr = 0; });
+  holdButton('t-thr-dn', () => { touch.thr = -1; }, () => { if (touch.thr < 0) touch.thr = 0; });
+  holdButton('t-brk', () => { touch.brake = true; }, () => { touch.brake = false; });
+  const cam = document.getElementById('t-cam');
+  if (cam) cam.addEventListener('pointerdown', (e) => { e.preventDefault(); cameraToggle = true; });
 }
 
 function axis(negCode, posCode) {
@@ -42,8 +57,8 @@ export function readStick() {
     pitch: Math.max(-1, Math.min(1, pitch)),
     roll: Math.max(-1, Math.min(1, roll)),
     rudder: axis('KeyQ', 'KeyE'),
-    throttleDelta: axis('KeyS', 'KeyW'),
-    brake: keys.has('Space'),
+    throttleDelta: Math.max(-1, Math.min(1, axis('KeyS', 'KeyW') + touch.thr)),
+    brake: keys.has('Space') || touch.brake,
   };
 }
 

@@ -39,6 +39,18 @@
   <div id="banner" class="hidden"></div>
   <div id="warn" class="hidden">STALL</div>
   <div id="hint">W/S throttle · ↑↓ pitch · ←→ bank · C camera · Space brake</div>
+  <!-- Touch controls: shown only on coarse pointers (phones/tablets).
+       Steering is the finger itself — hold and slide anywhere. -->
+  <div id="touch-ui">
+    <div class="touch-cluster left">
+      <button id="t-thr-up" class="touch-btn">THR ▲</button>
+      <button id="t-thr-dn" class="touch-btn">THR ▼</button>
+    </div>
+    <div class="touch-cluster right">
+      <button id="t-cam" class="touch-btn">CAM</button>
+      <button id="t-brk" class="touch-btn">BRK</button>
+    </div>
+  </div>
 </div>
 
 <!-- Title screen: the post office wall, route map pinned beside the roster. -->

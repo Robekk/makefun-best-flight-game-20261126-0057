@@ -162,7 +162,9 @@ export function stepFlight(s, input, dt, wind) {
   const fwd = new THREE.Vector3(Math.sin(s.heading), 0, -Math.cos(s.heading));
   s.pos.addScaledVector(fwd, s.speed * Math.cos(s.pitch) * dt);
   s.pos.y += s.vspeed * dt;
-  if (wind) s.pos.addScaledVector(wind, dt);
+  // On the ground the gear and the grass grip: the wind gets only a
+  // third of its say until the wings are flying.
+  if (wind) s.pos.addScaledVector(wind, dt * (s.onGround ? 0.3 : 1));
 
   const ground = groundHeight(s.pos.x, s.pos.z);
   const floorY = ground + 2.1;

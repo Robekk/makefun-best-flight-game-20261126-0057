@@ -173,9 +173,12 @@ export class SortieRun {
   }
 }
 
-// The storm sortie's weather: a crosswind that breathes in gusts.
+// The storm sortie's weather: a crosswind that breathes in gusts —
+// it shoves, eases, and sometimes lets go entirely, so a pilot who
+// works the stick can hold the line. (An earlier version blew at a
+// constant 4–11 m/s forever and simply carried the aeroplane away.)
 export function windAt(t, out) {
-  const gust = 0.5 + 0.5 * Math.sin(t * 0.35) * Math.sin(t * 0.13 + 2);
-  out.set(-(4 + 7 * gust), 0, 2.5 * Math.sin(t * 0.21));
+  const gust = Math.sin(t * 0.35) * Math.sin(t * 0.13 + 2);
+  out.set(-(1.5 + 4.5 * gust), 0, 2.2 * Math.sin(t * 0.21 + 1));
   return out;
 }
