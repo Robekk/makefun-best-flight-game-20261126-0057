@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Post — an island mail-run flight game</title>
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<!-- Heads-up display: the numbers a pilot actually flies by. -->
+<div id="hud" class="hidden">
+  <div id="mission-box">
+    <div id="mission-title">SORTIE 1 — FIRST POST</div>
+    <div id="mission-text">Take off and fly the rings.</div>
+    <div id="mission-sub"></div>
+  </div>
+  <div id="score-box">
+    <div class="score-label">SCORE</div>
+    <div id="score">0</div>
+    <div id="timer">0:00</div>
+  </div>
+  <div id="gauges">
+    <div class="gauge"><span class="g-label">AIRSPEED</span><strong id="g-speed">0</strong><span class="g-unit">kt</span></div>
+    <div class="gauge"><span class="g-label">ALTITUDE</span><strong id="g-alt">0</strong><span class="g-unit">ft</span></div>
+    <div class="gauge"><span class="g-label">HEADING</span><strong id="g-hdg">000°</strong><span class="g-unit" id="g-hdg-card">N</span></div>
+    <div class="gauge"><span class="g-label">VERT SPEED</span><strong id="g-vs">0</strong><span class="g-unit">ft/min</span></div>
+  </div>
+  <div id="bars">
+    <div class="bar-row"><span>THR</span><div class="bar"><i id="bar-throttle"></i></div></div>
+    <div class="bar-row"><span>FUEL</span><div class="bar"><i id="bar-fuel"></i></div></div>
+    <div class="bar-row"><span>HULL</span><div class="bar"><i id="bar-hull"></i></div></div>
+  </div>
+  <div id="compass"><div id="compass-tape"></div><div id="compass-caret">▼</div></div>
+  <div id="banner" class="hidden"></div>
+  <div id="warn" class="hidden">STALL</div>
+  <div id="hint">W/S throttle · ↑↓ pitch · ←→ bank · C camera · Space brake</div>
+</div>
+
+<!-- Title screen: the post office wall, route map pinned beside the roster. -->
+<div id="title-screen">
+  <div class="title-card">
+    <div class="kicker">MERIDIAN ARCHIPELAGO AIR POST</div>
+    <h1>MERIDIAN POST</h1>
+    <p class="tagline">Three islands, one aeroplane, and the mail must get through.
+    Fly the rings, land on the strips, mind your fuel — the postmaster is watching.</p>
+    <div class="sortie-list" id="sortie-list"></div>
+    <button id="fly-btn">FLY THE SELECTED SORTIE</button>
+    <p class="controls-line">W/S throttle · arrow keys pitch &amp; bank · Q/E rudder · C chase/cockpit ·
+    Space wheel brake · mouse drag steers too</p>
+  </div>
+</div>
+
+<!-- Debrief: the postmaster's verdict, chalked on the board. -->
+<div id="debrief" class="hidden">
+  <div class="title-card">
+    <div class="kicker">POSTMASTER'S DEBRIEF</div>
+    <h1 id="debrief-title">MAIL DELIVERED</h1>
+    <div id="debrief-rows"></div>
+    <button id="again-btn">BACK TO THE ROSTER</button>
+  </div>
+</div>
+
+<!-- Cockpit view: the panel the pilot sits behind, drawn over the
+     world — three live gauges and the coaming, nothing else. -->
+<div id="cockpit" class="hidden">
+  <div class="cockpit-post left"></div>
+  <div class="cockpit-post right"></div>
+  <div id="cockpit-panel">
+    <div class="cockpit-gauge"><canvas id="cg-asi" width="128" height="128"></canvas><span>AIRSPEED</span></div>
+    <div class="cockpit-gauge"><canvas id="cg-att" width="128" height="128"></canvas><span>ATTITUDE</span></div>
+    <div class="cockpit-gauge"><canvas id="cg-alt" width="128" height="128"></canvas><span>ALTITUDE</span></div>
+    <div class="cockpit-note">MERIDIAN POST · MAIL PLANE No. 3</div>
+  </div>
+</div>
+
+<div id="err" class="hidden"></div>
+<script>
+  window.addEventListener('error', (e) => {
+    const el = document.getElementById('err');
+    el.classList.remove('hidden');
+    el.textContent = 'Error: ' + (e.message || e.type);
+  });
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
